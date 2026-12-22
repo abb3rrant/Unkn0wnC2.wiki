@@ -4,6 +4,7 @@
 - [HTTP listeners and profiles](HTTP-Profiles)
 - [Usage](Usage)
 - [Commands](Commands)
+- [MCP server](MCP)
 - [Architecture](Architecture)
 - [Protocol](Protocol)
 - [Encryption](Encryption)

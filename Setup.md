@@ -82,7 +82,7 @@ Go to **Listeners** and click **+ Add DNS server**.
 | **Encryption key** (Advanced) | Leave empty to auto-generate. It must match the key embedded in beacons built against this listener. |
 | **Forwarding** (Advanced) | Forward non-C2 queries to an upstream resolver. It is recommended to disable DNS forwarding during the listener build to avoid amplification abuse. |
 
-Click **Build DNS server**. Archon queues a build task; when it finishes, the listener binary is available from the Listeners table. Deploy `dns-server` on your public server and start it:
+Click **Build DNS server**. Archon compiles the listener binary for your domain, registers the DNS server in the engagement and saves the build (download `dns-server` from **Payloads -> Saved Builds**). Deploy it on your public server and start it:
 
 ```bash
 # Stop systemd-resolved if using DNS port 53
@@ -118,18 +118,25 @@ sudo systemctl enable --now dns-server
 
 Each listener also needs to reach Archon on its configured IP and port. Tailscale is a good option for this.
 
-### HTTP profiles (optional)
+### HTTP listeners and profiles (optional)
 
-An HTTP profile adds an HTTP/HTTPS socket to the same listener process. The beacon's `host` controls where it connects, while `host_header` controls the wire-visible `Host` value. For HTTPS, generate or select a certificate and embed the matching `tls.spki_sha256` pin in the beacon profile.
+A listener can also accept HTTP/HTTPS callbacks. That behaviour is described by a **profile**: a JSON document defining the URIs, methods, header order, user agents, body codec, auth header, status codes, jitter and TLS pin that beacons and the listener agree on.
 
-Profiles live under **Listeners -> HTTP Profiles**. To attach one to a listener, open the listener from the Listeners table, pick a profile under **Assigned HTTP Profiles** and click **Assign**. A static cover site can be attached to the profile too (a folder with `index.html`; only paths that are not C2 URIs are served).
+1. Open **Listeners -> HTTP Profiles**. A fresh install ships a `default` profile (serves `http` on `8445`, `beacon_host` `127.0.0.1:8445`). Select it, repoint `beacon_host` (and `bind_port` if needed), and **Save**. Use **New** to author another profile.
+2. For HTTPS, generate a certificate, reference it with `tls.cert_file` / `tls.key_file` and set `tls.spki_sha256` to the pin. Beacons pin the key and refuse any other certificate.
+3. Open the listener from the Listeners table. Under **Assigned HTTP Profiles** pick the profile and click **Assign**; optionally attach a **Cover site** folder (with `index.html`) served for non-C2 paths. The listener picks up the assignment within a minute and binds the profile's port.
+4. In **Payloads**, choose **HTTP only** or **Dual (DNS + HTTP)** transport and tick the profiles the beacon should embed.
+
+In **dual** mode DNS only carries a task-readiness signal and all tasks and results move over HTTP; the beacon falls back to DNS after repeated HTTP failures. In **http** mode there is no DNS fallback.
 
 ![Listener detail](images/listener-detail.png)
 
 > [!NOTE]
 > Request-header presence and order are exact because the beacon writes HTTP manually. Response-header values and omissions are configurable, but Go controls response-header serialization order.
 
-See the [HTTP transport reference](https://github.com/abb3rrant/Unkn0wnC2/blob/main/docs/http-transport.md) for the profile document, endpoint table and deployment steps.
+See [HTTP listeners and profiles](HTTP-Profiles) for the full field reference, request-header templates, TLS and proxy setups, safe profile rotation and live transport changes. The repository also carries the [HTTP transport reference](https://github.com/abb3rrant/Unkn0wnC2/blob/main/docs/http-transport.md).
+
+For the full DNS side (records, ports, verification, Shadow Mesh domains, the listener page) see [DNS listeners](DNS-Listeners).
 
 ## 6. Build a beacon
 
@@ -137,7 +144,7 @@ Go to **Payloads** and fill in the Beacon Client form:
 
 1. Pick the DNS servers to embed (beacons rotate through the selected domains).
 2. Choose platform (Linux / Windows) and architecture.
-3. Pick the transport: DNS only, HTTP only, or dual.
+3. Pick the transport: DNS only, HTTP only, or dual. HTTP and dual builds also let you tick the HTTP profiles to embed (see [HTTP listeners and profiles](HTTP-Profiles)).
 4. Optionally adjust check-in timing, payload format, encryption and max payload size under the advanced options.
 5. Click build and download the binary from **Saved Builds**.
 

@@ -95,6 +95,10 @@ Click a DNS server row to open its detail page. There you can see its transport,
 
 ![Listener detail](images/listener-detail.png)
 
+![HTTP Profiles editor](images/listeners-http.png)
+
+See [DNS listeners](DNS-Listeners) and [HTTP listeners and profiles](HTTP-Profiles) for the full setup and profile reference.
+
 ## Payloads
 
 The Payloads page builds beacon clients. Pick the DNS servers to embed, platform, architecture and transport, optionally configure timing and payload options, then build. Finished builds are listed under **Saved Builds** with download and delete actions.

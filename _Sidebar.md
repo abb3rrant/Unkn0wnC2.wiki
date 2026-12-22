@@ -1,5 +1,7 @@
 - [Home](Home)
 - [Setup](Setup)
+- [DNS listeners](DNS-Listeners)
+- [HTTP listeners and profiles](HTTP-Profiles)
 - [Usage](Usage)
 - [Commands](Commands)
 - [Architecture](Architecture)

@@ -18,6 +18,8 @@ Unkn0wnC2 is a DNS and HTTP command and control framework for authorized red tea
 | Page | What it covers |
 |---|---|
 | [Setup](Setup) | Install Archon, configure DNS, deploy a listener, build and run the first beacon |
+| [DNS listeners](DNS-Listeners) | Build, deploy and verify DNS servers, Shadow Mesh domains, the listener page |
+| [HTTP listeners and profiles](HTTP-Profiles) | HTTP/HTTPS transport, profile authoring, TLS pins, assigning profiles, live transport changes |
 | [Usage](Usage) | The web UI walkthrough with screenshots and GIFs |
 | [Commands](Commands) | Shell commands and built-in beacon commands (BOF, exfil, setvar, ...) |
 | [Architecture](Architecture) | Components, Shadow Mesh, DNS and HTTP transport flows |

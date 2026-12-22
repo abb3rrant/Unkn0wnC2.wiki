@@ -134,7 +134,7 @@ Settings has three tabs:
 
 - **Users**: operator accounts and roles (admin / operator), create, edit and deactivate.
 - **Engagements**: create engagements, and manage members with the **Members** panel. Administrators always have access; toggle operators on or off per engagement. An engagement that still owns beacons or DNS servers cannot be deleted.
-- **MCP**: API tokens for the Archon MCP server. Each token is limited to the capabilities you tick and to one engagement; the token value is shown once when created. See [MCP server](MCP) for connecting an agent.
+- **MCP**: enable or disable the hosted `/mcp` endpoint (loopback only by default, or allow remote agents), use **Connect an Agent** to mint a scoped token and copy a ready-to-paste client config, and manage tokens in the table (Renew / Revoke). See [MCP server](MCP).
 
 ![Settings: engagements](images/settings-engagements.png)
 
